@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>MIAO-ANSWERS-PAGE-TEST</title>
+<style>
+  body{font:14px/1.7 "Microsoft YaHei",sans-serif;margin:0;padding:12px;background:#f6f7fb}
+  .wrap{display:flex;gap:14px;align-items:flex-start}
+  .left{width:420px;background:#fff;padding:12px;border-radius:8px}
+  .right{flex:1;background:#0f172a;color:#7dfab0;padding:10px;border-radius:8px;
+    font:12px/1.5 Consolas,monospace;white-space:pre-wrap;height:calc(100vh - 40px);overflow:auto}
+  .q{border-bottom:1px dashed #ddd;padding:10px 0}
+  .q .t{font-weight:600}
+  .num{display:inline-block;background:#e8f4ff;color:#1890ff;border-radius:3px;padding:0 5px;margin-right:6px}
+  .type{color:#1890ff;font-weight:400}
+  .o{color:#444;padding-left:8px}
+  .ans{color:#1890ff;margin-top:4px}
+  .stu{color:#d9534f;margin-left:18px}
+  .exp{color:#888;margin-top:2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="left">
+    <div class="q">
+      <div class="t"><span class="num">1</span><span class="type">（单选）</span>下列哪项不属于店铺推广时对推广图片的要求？</div>
+      <div class="o">A. 不能违反国家法律的规定以及淘宝规则，例如涉及侵权、色情等信息。</div>
+      <div class="o">B. 图片中最好包含一个店内宝贝单品</div>
+      <div class="o">C. 图片和单品推广不一样，只能为长方形图片</div>
+      <div class="o">D. 图片可采用多种规格，也可采用正方形</div>
+      <div class="ans">正确答案：C<span class="stu">学生答案：C</span></div>
+      <div class="exp">说明：C</div>
+    </div>
+
+    <div class="q">
+      <div class="t"><span class="num">2</span><span class="type">（单选）</span>下面哪一项属于用户自主访问流量？</div>
+      <div class="o">A. 通过淘宝搜索来的流量</div>
+      <div class="o">B. 用户从自己的购物车，收藏夹里来的流量</div>
+      <div class="o">C. 通过一淘搜索来的流量</div>
+      <div class="o">D. 从商城首页来的流量</div>
+      <div class="ans">正确答案：B<span class="stu">学生答案：B</span></div>
+      <div class="exp">说明：B</div>
+    </div>
+
+    <div class="q">
+      <div class="t"><span class="num">3</span><span class="type">（多选）</span>电商数据采集的常见方式包括</div>
+      <div class="o">A. 平台公开接口</div>
+      <div class="o">B. 网页抓取</div>
+      <div class="o">C. 人工整理</div>
+      <div class="o">D. 购买第三方数据</div>
+      <div class="ans">正确答案：ABCD<span class="stu">学生答案：AB</span></div>
+      <div class="exp">说明：A 选项描述的是接口，B 是抓取，C/D 也是常见来源</div>
+    </div>
+
+    <div class="q">
+      <div class="t"><span class="num">4</span><span class="type">（判断）</span>商品标题越长越有利于搜索排名</div>
+      <div class="o">A. 正确</div>
+      <div class="o">B. 错误</div>
+      <div class="ans">正确答案：错误<span class="stu">学生答案：正确</span></div>
+      <div class="exp">说明：标题过长会被截断，关键词堆砌反而降权</div>
+    </div>
+  </div>
+  <div class="right" id="out">running...</div>
+</div>
+
+<script>window.__MIAO_TEST__ = true;
+  // 预置一条"答题页产生的"缓存，题干带题号和多余空格，用来验证指纹匹配
+  localStorage.setItem('miao_answer_cache_v1', JSON.stringify({}));
+</script>
+<script src="sirui-ai-answer.user.js"></script>
+<script>
+(function () {
+  const out = document.getElementById('out');
+  const dbg = window.__miaoDebug;
+  if (!dbg) { out.textContent = '❌ 没拿到 __miaoDebug'; return; }
+
+  const errors = [];
+  const parsed = dbg.parseAnswersFromPage();
+
+  const EXPECT = [
+    { type: 'single', stemHas: '不属于店铺推广', opts: 4, ans: 'C' },
+    { type: 'single', stemHas: '自主访问流量', opts: 4, ans: 'B' },
+    { type: 'multi',  stemHas: '数据采集的常见方式', opts: 4, ans: 'ABCD' },
+    { type: 'judge',  stemHas: '商品标题越长', opts: 2, ans: 'B' },
+  ];
+
+  if (parsed.length !== EXPECT.length) errors.push(`题目数应为 ${EXPECT.length}，实际 ${parsed.length}`);
+
+  parsed.forEach((p, i) => {
+    const e = EXPECT[i];
+    if (!e) return;
+    if (p.type !== e.type) errors.push(`第${i + 1}题题型应为 ${e.type}，实际 ${p.type}`);
+    if (p.stem.indexOf(e.stemHas) < 0) errors.push(`第${i + 1}题题干缺关键词「${e.stemHas}」，实际「${p.stem}」`);
+    if (p.options.length !== e.opts) errors.push(`第${i + 1}题选项数应为 ${e.opts}，实际 ${p.options.length}`);
+    if (p.answer !== e.ans) errors.push(`第${i + 1}题答案应为 ${JSON.stringify(e.ans)}，实际 ${JSON.stringify(p.answer)}`);
+    if (/说明|学生答案/.test(p.stem)) errors.push(`第${i + 1}题题干被"说明/学生答案"污染：${p.stem}`);
+  });
+
+  // ---- 入库 ----
+  const r = dbg.importFromCurrentPage();
+  if (r.parsed !== parsed.length) errors.push(`入库数量应为 ${parsed.length}，实际 ${r.parsed}`);
+  if (r.added !== parsed.length) errors.push(`新增数应为 ${parsed.length}，实际 ${r.added}`);
+
+  const cache = JSON.parse(localStorage.getItem('miao_answer_cache_v1') || '{}');
+  const n0 = dbg.normalizeStemKey(parsed[0].stem);
+  const hit = Object.keys(cache).map(k => dbg.normCacheEntry(cache[k])).find(e => e.n === n0);
+  if (!hit) errors.push('入库后按指纹找不到第 1 题');
+  else if (hit.a !== 'C') errors.push(`入库后第 1 题答案应为 C，实际 ${hit.a}`);
+
+  // ---- 跨页面匹配：题干加点多余空格 / 去掉题型标记也要能命中 ----
+  const variantStem = parsed[1].stem.replace('（单选）', '').replace(/(.)/g, '$1 ');
+  const found = dbg.lookupCache(cache, { key: 'definitely-not-a-key', stem: variantStem });
+  if (found !== 'B') errors.push(`指纹兜底匹配失败：期望 B，实际 ${found}`);
+
+  // ---- 重复抓取应记为 updated ----
+  const r2 = dbg.importFromCurrentPage();
+  if (r2.updated !== parsed.length) errors.push(`重复抓取应全为 updated（${parsed.length}），实际 ${r2.updated}`);
+
+  const verdict = document.createElement('div');
+  verdict.style.cssText = 'font:600 16px system-ui;color:' + (errors.length ? '#ff7a7a' : '#7dfab0');
+  verdict.textContent = errors.length ? `❌ FAIL (${errors.length})` : '✅ ALL PASS';
+  out.innerHTML = '';
+  out.appendChild(verdict);
+  const pre = document.createElement('div');
+  pre.style.marginTop = '10px';
+  pre.textContent = (errors.length ? '\n' + errors.map(e => ' - ' + e).join('\n') + '\n\n' : '\n')
+    + `解析到 ${parsed.length} 道题，入库 added=${r.added}/updated=${r.updated}\n`
+    + JSON.stringify(parsed, null, 2);
+  out.appendChild(pre);
+
+  window.__MIAO_RESULT__ = { pass: errors.length === 0, errors, count: parsed.length };
+})();
+</script>
+</body>
+</html>

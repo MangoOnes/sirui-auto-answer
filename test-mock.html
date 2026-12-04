@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>MIAO-EXTRACT-TEST</title>
+<style>
+  body{font:14px/1.7 "Microsoft YaHei",sans-serif;margin:0;padding:12px;background:#f6f7fb}
+  .wrap{display:flex;gap:14px;align-items:flex-start}
+  .left{flex:1;background:#fff;padding:12px;border-radius:8px}
+  .right{width:620px;background:#0f172a;color:#7dfab0;padding:10px;border-radius:8px;
+    font:12px/1.5 Consolas,monospace;white-space:pre-wrap;height:calc(100vh - 40px);overflow:auto}
+  .question-item{border-bottom:1px dashed #ddd;padding:10px 0}
+  .q-title{font-weight:600;margin-bottom:6px}
+  .num{display:inline-block;background:#e8f4ff;color:#1890ff;border-radius:3px;padding:0 5px;margin-right:6px}
+  .type{color:#1890ff;font-weight:400}
+  .options{list-style:none;margin:0 0 6px;padding:0}
+  .options li{color:#444;padding:1px 0}
+  .answer-row label{display:inline-flex;align-items:center;gap:4px;margin-right:22px;cursor:pointer}
+  #verdict{font:600 16px system-ui}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="left" id="page">
+
+    <!-- 题1：单选，选项文本 A-D + 下面一排只有字母的 radio -->
+    <div class="question-item" data-i="1">
+      <div class="q-title"><span class="num">1</span><span class="type">（单选）</span>各平台的反爬虫机制一般包含哪种反爬方式</div>
+      <ul class="options">
+        <li>A. IP限制</li><li>B. 账号限制</li><li>C. 密钥匹配</li><li>D. 以上都是</li>
+      </ul>
+      <div class="answer-row">
+        <label><input type="radio" name="ans1" value="A"><span>A</span></label>
+        <label><input type="radio" name="ans1" value="B"><span>B</span></label>
+        <label><input type="radio" name="ans1" value="C"><span>C</span></label>
+        <label><input type="radio" name="ans1" value="D"><span>D</span></label>
+      </div>
+    </div>
+
+    <!-- 题2：多选，checkbox -->
+    <div class="question-item" data-i="2">
+      <div class="q-title"><span class="num">2</span><span class="type">（多选）</span>完整采集数据的流程是</div>
+      <ul class="options">
+        <li>A. 采集</li><li>B. 清洗</li><li>C. 储存</li><li>D. 可视化展示</li>
+      </ul>
+      <div class="answer-row">
+        <label><input type="checkbox" name="ans2" value="A"><span>A</span></label>
+        <label><input type="checkbox" name="ans2" value="B"><span>B</span></label>
+        <label><input type="checkbox" name="ans2" value="C"><span>C</span></label>
+        <label><input type="checkbox" name="ans2" value="D"><span>D</span></label>
+      </div>
+    </div>
+
+    <!-- 题3：判断，选项文本直接写在 label 里（兜底路径 + 题干污染测试） -->
+    <div class="question-item" data-i="3">
+      <div class="q-title"><span class="num">3</span><span class="type">（判断）</span>反爬虫机制中的 IP 限制属于访问频率控制手段</div>
+      <div class="answer-row">
+        <label><input type="radio" name="ans3" value="1">正确</label>
+        <label><input type="radio" name="ans3" value="0">错误</label>
+      </div>
+    </div>
+
+    <!-- 题4：单选 + 选项全部写在同一行（内联选项测试） -->
+    <div class="question-item" data-i="4">
+      <div class="q-title"><span class="num">4</span><span class="type">（单选）</span>在电商数据化运营中，判断一个行业市场规模最常用的指标是</div>
+      <div class="q-line">A. 行业年度销售额与同比增长率  B. 店铺数量  C. 商品 SKU 数量  D. 用户评价总数</div>
+      <div class="answer-row">
+        <label><input type="radio" name="ans4" value="A"><span>A</span></label>
+        <label><input type="radio" name="ans4" value="B"><span>B</span></label>
+        <label><input type="radio" name="ans4" value="C"><span>C</span></label>
+        <label><input type="radio" name="ans4" value="D"><span>D</span></label>
+      </div>
+    </div>
+
+    <!-- 题5：判断题，但选项是「错误 / 正确」反序（考察字母不被写死） -->
+    <div class="question-item" data-i="5">
+      <div class="q-title"><span class="num">5</span><span class="type">（判断）</span>淘宝的商品标题越长越有利于搜索排名</div>
+      <ul class="options">
+        <li>A. 错误</li><li>B. 正确</li>
+      </ul>
+      <div class="answer-row">
+        <label><input type="radio" name="ans5" value="A"><span>A</span></label>
+        <label><input type="radio" name="ans5" value="B"><span>B</span></label>
+      </div>
+    </div>
+
+    <!-- 故意放一个隐藏的模板题，不能被识别 -->
+    <div class="question-item" style="display:none" data-i="9">
+      <div class="q-title"><span class="num">9</span><span class="type">（单选）</span>这是隐藏模板题，不该被识别</div>
+      <ul class="options"><li>A. 甲</li><li>B. 乙</li></ul>
+      <div class="answer-row">
+        <label><input type="radio" name="ans9" value="A"><span>A</span></label>
+        <label><input type="radio" name="ans9" value="B"><span>B</span></label>
+      </div>
+    </div>
+
+  </div>
+  <div class="right" id="out">running...</div>
+</div>
+
+<button id="open-cm" style="position:fixed;left:12px;bottom:12px;z-index:9;border:0;border-radius:8px;
+  padding:8px 14px;background:#ff6fa3;color:#fff;font:600 13px system-ui;cursor:pointer">
+  打开缓存管理弹窗（可视化验证）
+</button>
+
+<script>window.__MIAO_TEST__ = true;</script>
+<script src="sirui-ai-answer.user.js"></script>
+<script>
+(function () {
+  const out = document.getElementById('out');
+  const errors = [];
+  const dbg = window.__miaoDebug;
+
+  if (!dbg) {
+    out.textContent = '❌ FAIL: 没有拿到 __miaoDebug（脚本加载失败？）';
+    return;
+  }
+
+  /* ---------- 1. 题目提取 ---------- */
+  const qs = dbg.extractQuestions();
+  const brief = qs.map(q => ({ 序号: q.index, 题型: q.type, 题干: q.stem, 字母: q.letters,
+    选项: q.options.map(o => o.letter + '.' + o.text), 输入数: q.inputs.length }));
+
+  const EXP = [
+    { type: 'single', stemHas: '反爬虫机制', opts: ['IP限制','账号限制','密钥匹配','以上都是'], letters: ['A','B','C','D'] },
+    { type: 'multi',  stemHas: '完整采集数据', opts: ['采集','清洗','储存','可视化展示'], letters: ['A','B','C','D'] },
+    { type: 'judge',  stemHas: '访问频率控制', opts: ['正确','错误'], letters: ['A','B'] },
+    { type: 'single', stemHas: '市场规模', opts: ['行业年度销售额与同比增长率','店铺数量','商品 SKU 数量','用户评价总数'], letters: ['A','B','C','D'] },
+    { type: 'judge',  stemHas: '商品标题', opts: ['错误','正确'], letters: ['A','B'] },
+  ];
+
+  if (qs.length !== EXP.length) errors.push(`题目数应为 ${EXP.length}，实际 ${qs.length}`);
+
+  qs.forEach((q, i) => {
+    const e = EXP[i];
+    if (!e) return;
+    if (q.type !== e.type) errors.push(`第${i+1}题题型应为 ${e.type}，实际 ${q.type}`);
+    if (q.stem.indexOf(e.stemHas) < 0) errors.push(`第${i+1}题题干丢了关键词「${e.stemHas}」，实际题干「${q.stem}」`);
+    if (e.opts.length !== q.options.length) errors.push(`第${i+1}题选项数应为 ${e.opts.length}，实际 ${q.options.length}`);
+    e.opts.forEach((t, j) => {
+      const got = q.options[j] ? q.options[j].text : '(无)';
+      if (got !== t) errors.push(`第${i+1}题选项${q.letters[j]} 应为「${t}」，实际「${got}」`);
+    });
+    if (q.letters.join('') !== e.letters.join('')) errors.push(`第${i+1}题字母序列应为 ${e.letters.join('')}，实际 ${q.letters.join('')}`);
+    if (/正确\s*错误|错误\s*正确/.test(q.stem) && q.type === 'judge' && i === 2) errors.push(`第${i+1}题（label兜底）题干被选项文本污染：「${q.stem}」`);
+    if (q.stem.indexOf('这是隐藏模板题') >= 0) errors.push('隐藏模板题被误识别了');
+  });
+
+  /* ---------- 2. 答案解析 ---------- */
+  const parseCases = [
+    // v1.2 新格式
+    ['{"answers":{"1":"D","2":"ABD"},"reasons":{"1":"以上都是"}}', {1:'D',2:'ABD'}],
+    // 旧格式（裸对象）
+    ['```json\n{"1":"A","2":"ACD"}\n```', {1:'A',2:'ACD'}],
+    ['{"1":"A"}', {1:'A'}],
+    ['{"0":"A","1":"B"}', {1:'A',2:'B'}],
+    ['1.A 2.C', {1:'A',2:'C'}],
+    ['{"1":"正确","2":"错误"}', {1:'A',2:'B'}],
+    ['{"1":["A","C"]}', {1:'AC'}],
+    ['{"答案":{"1":"D"}}', {1:'D'}],
+    ['{"1":"a","2":"b c"}', {1:'A',2:'BC'}],
+    // 嵌套对象 + 理由
+    ['{"answers":{"1":{"选项":"B","理由":"不是A"}}}', {1:'B'}],
+  ];
+  parseCases.forEach(([input, expect], k) => {
+    let got;
+    try { got = dbg.parseAIJson(input).answers; } catch (e) { got = { ERROR: e.message }; }
+    const gs = JSON.stringify(got), es = JSON.stringify(expect);
+    if (gs !== es) errors.push(`解析用例#${k+1} 期望 ${es}，实际 ${gs}（输入：${input.slice(0,40)}）`);
+  });
+  // 理由抽取
+  try {
+    const r = dbg.parseAIJson('{"answers":{"1":"D"},"reasons":{"1":"以上都是"}}').reasons;
+    if (r[1] !== '以上都是') errors.push('理由抽取失败：' + JSON.stringify(r));
+  } catch (e) { errors.push('理由抽取抛错：' + e.message); }
+
+  /* ---------- 3. 页面判定 ---------- */
+  // file:// 下不该误判为答题页（没有 testDetail 路径也没有题型标记时会 false；这里只做不抛错的检查）
+  try { dbg.isAnswerPage(); } catch (e) { errors.push('isAnswerPage 抛错：' + e.message); }
+
+  out.innerHTML = '';
+  const verdict = document.createElement('div');
+  verdict.id = 'verdict';
+  verdict.textContent = errors.length ? `❌ FAIL (${errors.length})` : '✅ ALL PASS';
+  verdict.style.color = errors.length ? '#ff7a7a' : '#7dfab0';
+  out.appendChild(verdict);
+  const pre = document.createElement('div');
+  pre.textContent = (errors.length ? '\n' + errors.map(e => ' - ' + e).join('\n') + '\n\n' : '\n')
+    + `识别到 ${qs.length} 道题（隐藏模板题已排除）\n` + JSON.stringify(brief, null, 2);
+  out.appendChild(pre);
+
+  /* ---------- 4. 自动勾选（真的点） ---------- */
+  const clickLog = document.createElement('div');
+  clickLog.style.cssText = 'margin-top:12px;padding-top:8px;border-top:1px solid #2c3e57;color:#ffd479';
+  clickLog.textContent = '勾选测试运行中…';
+  out.appendChild(clickLog);
+
+  (async () => {
+    const ANS = { 1: 'D', 2: 'AB', 3: 'B', 4: 'A', 5: 'A' };
+    const clickErrors = [];
+    for (const q of qs) {
+      const ok = await dbg.applyAnswer(q, ANS[q.index]);
+      const checked = q.inputs.map((i) => (i.checked ? '●' : '○')).join('');
+      const expect = q.letters.map((l) => (ANS[q.index].indexOf(l) >= 0 ? '●' : '○')).join('');
+      if (!ok) clickErrors.push(`第${q.index}题 applyAnswer 返回 false（${checked}）`);
+      if (checked !== expect) clickErrors.push(`第${q.index}题勾选状态应为 ${expect}，实际 ${checked}`);
+    }
+    // 再跑一次换答案，验证能取消旧勾
+    const ANS2 = { 1: 'B', 2: 'CD', 3: 'A', 4: 'C', 5: 'B' };
+    for (const q of qs) {
+      await dbg.applyAnswer(q, ANS2[q.index]);
+      const checked = q.inputs.map((i) => (i.checked ? '●' : '○')).join('');
+      const expect = q.letters.map((l) => (ANS2[q.index].indexOf(l) >= 0 ? '●' : '○')).join('');
+      if (checked !== expect) clickErrors.push(`第${q.index}题改答案后应为 ${expect}，实际 ${checked}`);
+    }
+    clickLog.style.color = clickErrors.length ? '#ff7a7a' : '#7dfab0';
+    clickLog.textContent = (clickErrors.length ? `❌ 勾选测试 FAIL (${clickErrors.length})\n` + clickErrors.map(e => ' - ' + e).join('\n')
+      : '✅ 勾选测试 PASS（含单选互斥 + 多选清旧勾）') ;
+    out.insertBefore(clickLog, out.firstChild);   // 挪到顶部，方便截屏确认
+
+    window.__MIAO_RESULT__ = {
+      pass: errors.length === 0 && clickErrors.length === 0,
+      errors: errors.concat(clickErrors),
+      count: qs.length,
+    };
+  })();
+
+  // ---- 缓存管理弹窗可视化验证 ----
+  document.getElementById('open-cm').onclick = () => {
+    const sample = {};
+    const push = (stem, opts, ans, ty) => {
+      const key = dbg.hash(stem + '|' + opts.join('|'));
+      sample[key] = { a: ans, t: Date.now(), s: stem, o: opts, ty };
+    };
+    push('各平台的反爬虫机制一般包含哪种反爬方式', ['A. IP限制', 'B. 账号限制', 'C. 密钥匹配', 'D. 以上都是'], 'D', 'single');
+    push('完整采集数据的流程是', ['A. 采集', 'B. 清洗', 'C. 储存', 'D. 可视化展示'], 'ABCD', 'multi');
+    push('反爬虫机制中的 IP 限制属于访问频率控制手段', ['A. 正确', 'B. 错误'], 'A', 'judge');
+    sample['hold_legacy_key'] = { a: 'B', t: 0 };   // 旧版无题干条目
+    localStorage.setItem('miao_answer_cache_v1', JSON.stringify(sample));
+    dbg.openCacheManager();
+  };
+})();
+</script>
+</body>
+</html>
